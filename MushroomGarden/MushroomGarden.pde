@@ -3,7 +3,7 @@
 //array list that stores the amount of mushrooms on the game
 ArrayList<Mushroom> mushrooms;
 //Arraylists for storing the fairies
-ArrayList<Fairy> faries;
+ArrayList<Fairy> fairies;
 //the amount of mushrooms harvested by the player
 int harvest = 0;
 //the amount of mushrooms the player let explode 
@@ -17,7 +17,7 @@ void setup()
 {
   size(400,400);
   mushrooms = new ArrayList<Mushroom>();
-  faries = new ArrayList<Fairy>();
+  fairies = new ArrayList<Fairy>();
 }
 
 void draw()
@@ -30,7 +30,7 @@ void draw()
   
   for(int i = 0; i < 4; i++)
   {
-    faries.add(new Fairy(200,200));
+    fairies.add(new Fairy(200,200));
   }
 
   //code only runs when game is on
@@ -58,9 +58,9 @@ void draw()
         explode++;
       }
     }
-    for(int i = 0; i < faries.size(); i++)
+    for(int i = 0; i < fairies.size(); i++)
     {
-      Fairy f = faries.get(i);
+      Fairy f = fairies.get(i);
       f.moveFairy();
       if(f.doneEat())
       {
@@ -74,8 +74,8 @@ void draw()
     mushrooms.get(i).drawMush();
   }
   
-  for(int i = 0; i < faries.size(); i++)
+  for(int i = 0; i < fairies.size(); i++)
   {
-    faries.get(i).drawFairy();
+    fairies.get(i).drawFairy();
   }
 }

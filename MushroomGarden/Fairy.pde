@@ -63,6 +63,7 @@ class Fairy
     float distance = dist(pos.x, pos.y, m.pos.x, m.pos.y);
     if(distance > 12)
     {
+      eating = false;
       //subtracts the mushroom pos and fairy currently pos to direct direction whether negative or positive
       acc = PVector.sub(m.pos, pos);
       vel.add(acc);
