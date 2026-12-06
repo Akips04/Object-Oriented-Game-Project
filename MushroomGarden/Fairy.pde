@@ -58,6 +58,7 @@ class Fairy
     {
       findMush();
     }
+    
     Mushroom m = mushrooms.get(target);
     float distance = dist(pos.x, pos.y, m.pos.x, m.pos.y);
     if(distance > 12)
@@ -67,5 +68,19 @@ class Fairy
       vel.add(acc);
       pos.add(vel);
     }
+    else
+    {
+      vel.mult(0);
+      if(!eating)
+      {
+        eating = true;
+        eatTime = millis();
+      }
+    }
+  }
+  
+  boolean doneEat()
+  {
+    return eating && millis() - eatTime >= 1000;
   }
 }
