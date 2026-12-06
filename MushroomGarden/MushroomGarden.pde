@@ -11,10 +11,16 @@ int gameState = 0;
 //timer to grow new mushrooms
 int spawnTimer = 0;
 
+//temp to test fairy and appearnce 
+Fairy myfairy;
+
 void setup()
 {
   size(400,400);
   mushrooms = new ArrayList<Mushroom>();
+  
+  //temp to test fairy and appearnce 
+  myfairy = new Fairy(200,200);
 }
 
 void draw()
@@ -24,6 +30,10 @@ void draw()
   noStroke();
   fill(102,158,102);
   rect(0,65,400,335);
+  
+  myfairy.drawFairy();
+  myfairy.findMush();
+  myfairy.moveFairy();
   
   //code only runs when game is on
   if(gameState == 0)
