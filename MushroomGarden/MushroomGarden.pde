@@ -1,10 +1,7 @@
 //This is the start of the game
 
-//temporary to test mushroom spawn
-Mushroom mush;
-
 //array list that stores the amount of mushrooms on the game
-ArrayList<Mushroom> mushroom;
+ArrayList<Mushroom> mushrooms;
 //the amount of mushrooms harvested by the player
 int harvest = 0;
 //the amount of mushrooms the player let explode 
@@ -17,9 +14,7 @@ int spawnTimer = 0;
 void setup()
 {
   size(400,400);
-  
-  //temp to test mushroom spawn
-  mush = new Mushroom(random(45, 355), random(120, 345));
+  mushrooms = new ArrayList<Mushroom>();
 }
 
 void draw()
@@ -35,10 +30,31 @@ void draw()
   {
     spawnTimer++;
     
-    //mush growth test
-    mush.drawMush();
-    mush.grow();
+    if(spawnTimer >= 65)
+    {
+      if(mushrooms.size() < 6)
+      {
+        mushrooms.add(new Mushroom(random(45,355), random(120,345)));
+      }
+      spawnTimer = 0;
+    }
+    
+    for(int i = mushrooms.size() - 1; i >=0; i--)
+    {
+      Mushroom m = mushrooms.get(i);
+      m.grow();
+      
+      if(m.size >= 30)
+      {
+        mushrooms.remove(i);
+        explode++;
+      }
+    }
   }
   
-  
+  for(int i = 0; i < mushrooms.size(); i++)
+  {
+    mushrooms.get(i).drawMush();
+  }
+
 }
