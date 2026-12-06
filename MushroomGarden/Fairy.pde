@@ -16,6 +16,11 @@ class Fairy
     pos = new PVector(x,y);
     vel = new PVector(0,0);
     acc = new PVector(0,0);
-    
+  }
+  
+  void drawFairy()
+  {
+    noStroke();
+    fill(220,230,255);
   }
 }
