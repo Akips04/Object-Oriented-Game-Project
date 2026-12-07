@@ -74,8 +74,9 @@ class Fairy
   {
     noStroke();
     fill(220,230,255);
-    ellipse(pos.x - 8, pos.y - 4, 10, 12);
-    ellipse(pos.x + 8, pos.y - 4, 10, 12);
+    h.setRoughness(3);
+    h.ellipse(pos.x - 8, pos.y - 4, 10, 12);
+    h.ellipse(pos.x + 8, pos.y - 4, 10, 12);
     
     if(eating)
     {

@@ -42,7 +42,7 @@ class Mushroom
      fill(216,192,66); // yellow: mushroom is still growing 
    }
    
-   ellipse(pos.x, pos.y, size * 2, size * 1.3);
+   h1.ellipse(pos.x, pos.y, size * 2, size * 1.3);
  }
 
 }

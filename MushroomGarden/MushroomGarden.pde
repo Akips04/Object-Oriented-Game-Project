@@ -1,5 +1,9 @@
 //This is the start of the game
 
+//harvest 15 mushrooms to win
+//hungry fairies try to eat them so swat them away
+//letting 3 mushrooms get eaten or explode is game over
+
 //array list that stores the amount of mushrooms on the game
 ArrayList<Mushroom> mushrooms;
 //Arraylists for storing the fairies
@@ -11,34 +15,52 @@ int explode = 0;
 //determines game state, 0 = play, 1 = won, 2 = lose
 int gameState = 0;
 
+//import the handy sketchy style
+import org.gicentre.handy.*;
+//declare two variables of the sketchy style
+HandyRenderer h, h1;
 
 void setup()
 {
   size(400,400);
+  
+  //initialize coloured pencil and marker visual
+  h = HandyPresets.createColouredPencil(this);
+  h1 = HandyPresets.createMarker(this);
+  //game starts at the resetGame function
   resetGame();
 }
 
 void draw()
 {
-  //grassy background
-  background(59,96,76);
-  noStroke();
+  //top border with the score
+  fill(59,96,76);
+  rect(0,0,400,65);
+  //grassy field
   fill(102,158,102);
   rect(0,65,400,335);
 
-  //code only runs when game is on
+  //code only runs when game is on (0 = game is running)
   if(gameState == 0)
   {
+    //the game will always have 3 mushrooms growing
     while(mushrooms.size() < 3)
      {
+       //add mushroom in a random position
        mushrooms.add(new Mushroom(random(45,355), random(120,345)));
      }
-       
+     
+    //check through all of the mushrooms to update or explode them
     for(int i = mushrooms.size() - 1; i >=0; i--)
     {
+      //grab the object in the array with the current index
       Mushroom m = mushrooms.get(i);
+      //grow the mushroom from the mushroom class
       m.grow();
       
+      //once it reaches its max size at 45 it pops
+      //adds total explodes
+      //make the fairies find a new target
       if(m.size >= 45)
       {
         mushrooms.remove(i);
@@ -46,40 +68,54 @@ void draw()
         resetFairyTarget();
       }
     }
+    //check through all the fairies to update them
     for(int i = 0; i < fairies.size(); i++)
     {
+      //grab the object in the array with the current index
       Fairy f = fairies.get(i);
+      //move the current fairy within in the move funtion in the class
       f.moveFairy();
+      //check to see if the fairy has ate the mushroom based on the true boolean in fairy class function
       if(f.doneEat())
       {
+        //the mushroom that the fairy was targeting gets removed 
         mushrooms.remove(f.target);
+        //reset the fairys target
         resetFairyTarget();
-        fairies.set(i, spawnFairy());
+        //add into total explosions
         explode++;
       }
     }
+    //once there are 3 explosions, the gameState turns to 2 (loss)
     if(explode >= 3)
     {
       gameState = 2;
     }   
-  }       
+  }  
+  
+  //draw and assign all of the mushrooms in the list
   for(int i = 0; i < mushrooms.size(); i++)
   {
     mushrooms.get(i).drawMush();
   }
   
+  //draw and assign all of the fairies in the list
   for(int i = 0; i < fairies.size(); i++)
   {
     fairies.get(i).drawFairy();
   }
   
+  //call to scoreBoard function to draw
   scoreBoard();
-     
+  
+  //any time gameState isn't 0, call to the end game
+  //from there review whether it's a loss or a win
   if(gameState != 0)
   {
    endGame();
   }
 }
+
 
 Fairy spawnFairy()
 {
@@ -93,13 +129,15 @@ void resetGame()
   mushrooms = new ArrayList<Mushroom>();
   fairies = new ArrayList<Fairy>();
   
+  h1.setRoughness(1);
+  
   for(int i = 0; i < 3; i ++)
   {
     mushrooms.add(new Mushroom(random(45,355),random(120, 345)));
   }
  
   
-  for(int i = 0; i < 5; i++)
+  for(int i = 0; i < 3; i++)
   {
     fairies.add(spawnFairy());
     
@@ -127,21 +165,23 @@ void endGame()
   {
     fill(100,0,0, 85);
     rect(0,0,400,400);
-    fill(0);
-    rect(0,0,400,10);
-    rect(390,0,10,400);
-    rect(0,390,400,10);
-    rect(0,0,10,400);
+    fill(255,0,0);
+    h1.setRoughness(0.5);
+    h1.rect(0,0,400,10);
+    h1.rect(390,0,10,400);
+    h1.rect(0,390,400,10);
+    h1.rect(0,0,10,400);
   }
   else
   {
     fill(0,0,0,85);
     rect(0,0,400,400);
-    fill(0);
-    rect(0,0,400,10);
-    rect(390,0,10,400);
-    rect(0,390,400,10);
-    rect(0,0,10,400);
+    fill(0,255,0);
+    h1.setRoughness(0.5);
+    h1.rect(0,0,400,10);
+    h1.rect(390,0,10,400);
+    h1.rect(0,390,400,10);
+    h1.rect(0,0,10,400);
   }
   
   textAlign(CENTER);
@@ -218,6 +258,7 @@ void scoreBoard()
     {
       fill(151, 177, 158);
     }
+    
     ellipse(335 + i * 19, 38, 13, 13);
   }
 }
