@@ -49,7 +49,7 @@ class Fairy
       eating = false;
       //subtracts the mushroom pos and fairy currently pos to direct direction whether negative or positive
       acc = PVector.sub(m.pos, pos);
-      acc.mult(0.03);
+      acc.mult(0.08);
       vel.add(acc);
       vel.limit(1);
       pos.add(vel);
@@ -86,6 +86,6 @@ class Fairy
     {
       fill(7,51,103);
     }
-    ellipse(pos.x, pos.y, 14, 14);
+    ellipse(pos.x, pos.y, 18, 18);
   }
 }

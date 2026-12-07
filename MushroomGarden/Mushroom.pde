@@ -5,19 +5,24 @@ class Mushroom
   //mushroom size as it grows
   float size;
   
+  float diff;
+  
   //recives random position of the mushroom
-  Mushroom(float x, float y)
+  Mushroom(float x, float y, float z)
   {
     //set the position value
     pos = new PVector(x,y);
+    
+    diff = z * 0.1;
     //mushrooms starts tiny
+    
     size = 5;
   }
   
   //grow the size of the mushroom slowly
   void grow()
   {
-    size += random(1.2);
+    size += random(0.5) + diff;
   }
   
  //draw the mushroom

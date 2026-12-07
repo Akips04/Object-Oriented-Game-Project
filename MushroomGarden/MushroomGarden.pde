@@ -15,6 +15,14 @@ int explode = 0;
 //determines game state, 0 = play, 1 = won, 2 = lose
 int gameState = 0;
 
+int totalScore = 0;
+
+float diff = 0;
+
+import processing.sound.*;
+SoundFile ScoreCom;
+SoundFile pop;
+
 //import the handy sketchy style
 import org.gicentre.handy.*;
 //declare two variables of the sketchy style
@@ -27,12 +35,15 @@ void setup()
   //initialize coloured pencil and marker visual
   h = HandyPresets.createColouredPencil(this);
   h1 = HandyPresets.createMarker(this);
+  ScoreCom = new SoundFile(this, "Shine.mp3");
+  pop = new SoundFile(this, "pop.mp3");
   //game starts at the resetGame function
   resetGame();
 }
 
 void draw()
 {
+
   //top border with the score
   fill(59,96,76);
   rect(0,0,400,65);
@@ -47,7 +58,7 @@ void draw()
     while(mushrooms.size() < 3)
      {
        //add mushroom in a random position
-       mushrooms.add(new Mushroom(random(45,355), random(120,345)));
+       mushrooms.add(new Mushroom(random(45,355), random(120,345), diff));
      }
      
     //check through all of the mushrooms to update or explode them
@@ -65,6 +76,9 @@ void draw()
       {
         mushrooms.remove(i);
         explode++;
+        pop.stop();
+        pop.play();
+        pop.amp(0.1);
         resetFairyTarget();
       }
     }
@@ -84,6 +98,9 @@ void draw()
         resetFairyTarget();
         //add into total explosions
         explode++;
+        pop.stop();
+        pop.play();
+        pop.amp(0.1);
       }
     }
     //once there are 3 explosions, the gameState turns to 2 (loss)
@@ -133,12 +150,12 @@ void resetGame()
   
   for(int i = 0; i < 3; i ++)
   {
-    mushrooms.add(new Mushroom(random(45,355),random(120, 345)));
+    mushrooms.add(new Mushroom(random(45,355),random(120, 345), diff));
     Mushroom m = mushrooms.get(i);
     m.size += i * 4;
   }
  
-  for(int i = 0; i < 4; i++)
+  for(int i = 0; i < 2; i++)
   {
     fairies.add(spawnFairy());
     
@@ -149,6 +166,10 @@ void resetGame()
   explode = 0;
   //determines game state, 0 = play, 1 = won, 2 = lose
   gameState = 0;
+  
+  totalScore = 0;
+  
+  diff =0;
 }
 
 void resetFairyTarget()
@@ -208,7 +229,7 @@ void mousePressed()
     for(int i = fairies.size() - 1; i >= 0; i--)
     {
       Fairy f = fairies.get(i);
-      if(dist(mouseX, mouseY, f.pos.x, f.pos.y) < 14)
+      if(dist(mouseX, mouseY, f.pos.x, f.pos.y) < 25)
       {
         fairies.set(i, spawnFairy());
         return;
@@ -225,7 +246,12 @@ void mousePressed()
         resetFairyTarget();
         if(harvest >= 15)
         {
-          gameState = 1;
+          totalScore += 200;         
+          ScoreCom.stop();
+          ScoreCom.play();
+          ScoreCom.amp(0.1);
+          harvest = 0;
+          diff++;
         }
         return;
       }
@@ -247,6 +273,9 @@ void scoreBoard()
       fill(151, 177, 158);
     }
     rect(18 + i * 19, 32, 13, 13);
+    textSize(15);
+    fill(255);
+    text("Score: " + totalScore, 25, 60);
   }
   
   for(int i = 0; i < 3; i++)
