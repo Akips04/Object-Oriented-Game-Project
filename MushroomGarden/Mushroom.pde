@@ -17,7 +17,7 @@ class Mushroom
   //grow the size of the mushroom slowly
   void grow()
   {
-    size += 0.10;
+    size += random(0.5);
   }
   
  //draw the mushroom

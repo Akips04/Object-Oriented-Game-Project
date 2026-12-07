@@ -79,6 +79,8 @@ void draw()
   {
     fairies.get(i).drawFairy();
   }
+  
+  scoreBoard();
      
   if(gameState != 0)
   {
@@ -98,9 +100,11 @@ void resetGame()
   mushrooms = new ArrayList<Mushroom>();
   fairies = new ArrayList<Fairy>();
   
-  mushrooms.add(new Mushroom(95,175));
-  mushrooms.add(new Mushroom(290,220));
-  mushrooms.add(new Mushroom(180,315));
+  for(int i = 0; i < 3; i ++)
+  {
+    mushrooms.add(new Mushroom(random(45,355),random(120, 345)));
+  }
+ 
   
   for(int i = 0; i < 2; i++)
   {
@@ -148,5 +152,67 @@ void keyPressed()
     {
       resetGame();
     }
+  }
+}
+
+void mousePressed()
+{
+  if(gameState == 0)
+  {
+    for(int i = fairies.size() - 1; i >= 0; i--)
+    {
+      Fairy f = fairies.get(i);
+      if(dist(mouseX, mouseY, f.pos.x, f.pos.y) < 14)
+      {
+        fairies.set(i, spawnFairy());
+        return;
+      }
+    }
+    
+    for(int i = mushrooms.size() - 1; i >= 0; i--)
+    {
+      Mushroom m = mushrooms.get(i);
+      if(m.size >= 19 && dist(mouseX, mouseY, m.pos.x, m.pos.y) < m.size)
+      {
+        mushrooms.remove(i);
+        harvest++;
+        resetFairyTarget();
+        if(harvest >= 10)
+        {
+          gameState = 1;
+        }
+        return;
+      }
+    }
+  }
+}
+
+void scoreBoard()
+{
+  noStroke();
+  for(int i = 0; i < 10; i++)
+  {
+    if(i < harvest)
+    {
+      fill(86, 231, 133);
+    }
+    else
+    {
+      fill(151, 177, 158);
+    }
+    rect(18 + i * 19, 32, 13, 13);
+  }
+  
+  for(int i = 0; i < 3; i++)
+  {
+    if(i < explode)
+    {
+      fill(255,0,0);
+    }
+    else
+    {
+      fill(151, 177, 158);
+    }
+    ellipse(335 + i * 19, 38, 13, 13);
   }
 }
