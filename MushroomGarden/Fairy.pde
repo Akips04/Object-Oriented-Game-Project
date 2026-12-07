@@ -16,24 +16,7 @@ class Fairy
     pos = new PVector(x,y);
     vel = new PVector(0,0);
     acc = new PVector(0,0);
-  }
-  
-  void drawFairy()
-  {
-    noStroke();
-    fill(220,230,255);
-    ellipse(pos.x - 8, pos.y - 4, 14, 16);
-    ellipse(pos.x + 8, pos.y - 4, 14, 16);
-    
-    if(eating)
-    {
-      fill(95,12,56);
-    }
-    else
-    {
-      fill(7,51,103);
-    }
-    ellipse(pos.x, pos.y, 17, 17);
+    findMush();
   }
   
   void findMush()
@@ -66,7 +49,9 @@ class Fairy
       eating = false;
       //subtracts the mushroom pos and fairy currently pos to direct direction whether negative or positive
       acc = PVector.sub(m.pos, pos);
+      acc.mult(0.08f);
       vel.add(acc);
+      vel.limit(1.5f);
       pos.add(vel);
     }
     else
@@ -83,5 +68,23 @@ class Fairy
   boolean doneEat()
   {
     return eating && millis() - eatTime >= 1000;
+  }
+  
+  void drawFairy()
+  {
+    noStroke();
+    fill(220,230,255);
+    ellipse(pos.x - 8, pos.y - 4, 14, 16);
+    ellipse(pos.x + 8, pos.y - 4, 14, 16);
+    
+    if(eating)
+    {
+      fill(95,12,56);
+    }
+    else
+    {
+      fill(7,51,103);
+    }
+    ellipse(pos.x, pos.y, 17, 17);
   }
 }
