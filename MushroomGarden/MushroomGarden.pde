@@ -134,10 +134,11 @@ void resetGame()
   for(int i = 0; i < 3; i ++)
   {
     mushrooms.add(new Mushroom(random(45,355),random(120, 345)));
+    Mushroom m = mushrooms.get(i);
+    m.size += i * 4;
   }
  
-  
-  for(int i = 0; i < 3; i++)
+  for(int i = 0; i < 4; i++)
   {
     fairies.add(spawnFairy());
     
@@ -217,7 +218,7 @@ void mousePressed()
     for(int i = mushrooms.size() - 1; i >= 0; i--)
     {
       Mushroom m = mushrooms.get(i);
-      if(m.size >= 25 && dist(mouseX, mouseY, m.pos.x, m.pos.y) < 45)
+      if(m.size >= 30 && dist(mouseX, mouseY, m.pos.x, m.pos.y) < 45)
       {
         mushrooms.remove(i);
         harvest++;
