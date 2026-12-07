@@ -39,7 +39,7 @@ void draw()
       Mushroom m = mushrooms.get(i);
       m.grow();
       
-      if(m.size >= 30)
+      if(m.size >= 45)
       {
         mushrooms.remove(i);
         explode++;
@@ -125,14 +125,28 @@ void endGame()
   print(explode);
   if(gameState == 2)
   {
-    fill(255,0,0);
+    fill(100,0,0, 85);
     rect(0,0,400,400);
+    fill(0);
+    rect(0,0,400,10);
+    rect(390,0,10,400);
+    rect(0,390,400,10);
+    rect(0,0,10,400);
   }
   else
   {
-    fill(0,255,0);
+    fill(0,0,0,85);
     rect(0,0,400,400);
+    fill(0);
+    rect(0,0,400,10);
+    rect(390,0,10,400);
+    rect(0,390,400,10);
+    rect(0,0,10,400);
   }
+  
+  textAlign(CENTER);
+  textSize(40);
+  text("Press space to restart!", 200, 200);
 }
 
 void keyPressed()
@@ -163,7 +177,7 @@ void mousePressed()
     for(int i = mushrooms.size() - 1; i >= 0; i--)
     {
       Mushroom m = mushrooms.get(i);
-      if(m.size >= 19 && dist(mouseX, mouseY, m.pos.x, m.pos.y) < m.size)
+      if(m.size >= 25 && dist(mouseX, mouseY, m.pos.x, m.pos.y) < 45)
       {
         mushrooms.remove(i);
         harvest++;
