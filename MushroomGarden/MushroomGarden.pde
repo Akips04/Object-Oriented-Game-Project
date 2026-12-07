@@ -16,8 +16,7 @@ int spawnTimer = 0;
 void setup()
 {
   size(400,400);
-  mushrooms = new ArrayList<Mushroom>();
-  fairies = new ArrayList<Fairy>();
+  resetGame();
 }
 
 void draw()
@@ -27,11 +26,6 @@ void draw()
   noStroke();
   fill(102,158,102);
   rect(0,65,400,335);
-  
-  for(int i = 0; i < 4; i++)
-  {
-    fairies.add(new Fairy(200,200));
-  }
 
   //code only runs when game is on
   if(gameState == 0)
@@ -56,6 +50,7 @@ void draw()
       {
         mushrooms.remove(i);
         explode++;
+        resetFairyTarget();
       }
     }
     for(int i = 0; i < fairies.size(); i++)
@@ -65,10 +60,16 @@ void draw()
       if(f.doneEat())
       {
         mushrooms.remove(f.target);
+        resetFairyTarget();
+        fairies.set(i, spawnFairy());
+        explode++;
       }
     }
-  }
-  
+    if(explode >= 3)
+    {
+      gameState = 2;
+    }   
+  }       
   for(int i = 0; i < mushrooms.size(); i++)
   {
     mushrooms.get(i).drawMush();
@@ -77,5 +78,75 @@ void draw()
   for(int i = 0; i < fairies.size(); i++)
   {
     fairies.get(i).drawFairy();
+  }
+     
+  if(gameState != 0)
+  {
+   endGame();
+  }
+}
+
+Fairy spawnFairy()
+{
+  float x = -20;
+  if(random(1) < 0.5) x = 420;
+  return new Fairy(x, random(110, 335));
+}
+
+void resetGame()
+{
+  mushrooms = new ArrayList<Mushroom>();
+  fairies = new ArrayList<Fairy>();
+  
+  mushrooms.add(new Mushroom(95,175));
+  mushrooms.add(new Mushroom(290,220));
+  mushrooms.add(new Mushroom(180,315));
+  
+  for(int i = 0; i < 2; i++)
+  {
+    fairies.add(spawnFairy());
+    
+  }
+  //the amount of mushrooms harvested by the player
+  harvest = 0;
+  //the amount of mushrooms the player let explode 
+  explode = 0;
+  //determines game state, 0 = play, 1 = won, 2 = lose
+  gameState = 0;
+  //timer to grow new mushrooms
+  spawnTimer = 0;
+}
+
+void resetFairyTarget()
+{
+  for(int i = 0; i < fairies.size(); i++)
+  {
+    fairies.get(i).findMush();
+  }
+}
+
+void endGame()
+{
+  print(explode);
+  if(gameState == 2)
+  {
+    fill(255,0,0);
+    rect(0,0,400,400);
+  }
+  else
+  {
+    fill(0,255,0);
+    rect(0,0,400,400);
+  }
+}
+
+void keyPressed()
+{
+  if(gameState != 0)
+  {
+    if(key == ' ')
+    {
+      resetGame();
+    }
   }
 }
