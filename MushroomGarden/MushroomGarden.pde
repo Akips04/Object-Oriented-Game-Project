@@ -10,8 +10,7 @@ int harvest = 0;
 int explode = 0;
 //determines game state, 0 = play, 1 = won, 2 = lose
 int gameState = 0;
-//timer to grow new mushrooms
-int spawnTimer = 0;
+
 
 void setup()
 {
@@ -30,17 +29,11 @@ void draw()
   //code only runs when game is on
   if(gameState == 0)
   {
-    spawnTimer++;
-    
-    if(spawnTimer >= 65)
-    {
-      if(mushrooms.size() < 6)
-      {
-        mushrooms.add(new Mushroom(random(45,355), random(120,345)));
-      }
-      spawnTimer = 0;
-    }
-    
+    while(mushrooms.size() < 3)
+     {
+       mushrooms.add(new Mushroom(random(45,355), random(120,345)));
+     }
+       
     for(int i = mushrooms.size() - 1; i >=0; i--)
     {
       Mushroom m = mushrooms.get(i);
@@ -106,7 +99,7 @@ void resetGame()
   }
  
   
-  for(int i = 0; i < 2; i++)
+  for(int i = 0; i < 5; i++)
   {
     fairies.add(spawnFairy());
     
@@ -117,8 +110,6 @@ void resetGame()
   explode = 0;
   //determines game state, 0 = play, 1 = won, 2 = lose
   gameState = 0;
-  //timer to grow new mushrooms
-  spawnTimer = 0;
 }
 
 void resetFairyTarget()
@@ -177,7 +168,7 @@ void mousePressed()
         mushrooms.remove(i);
         harvest++;
         resetFairyTarget();
-        if(harvest >= 10)
+        if(harvest >= 15)
         {
           gameState = 1;
         }
@@ -190,7 +181,7 @@ void mousePressed()
 void scoreBoard()
 {
   noStroke();
-  for(int i = 0; i < 10; i++)
+  for(int i = 0; i < 15; i++)
   {
     if(i < harvest)
     {

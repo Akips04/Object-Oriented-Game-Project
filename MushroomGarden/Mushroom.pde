@@ -11,13 +11,13 @@ class Mushroom
     //set the position value
     pos = new PVector(x,y);
     //mushrooms starts tiny
-    size = 8;
+    size = 5;
   }
   
   //grow the size of the mushroom slowly
   void grow()
   {
-    size += random(0.5);
+    size += random(0.3);
   }
   
  //draw the mushroom
@@ -26,6 +26,8 @@ class Mushroom
    noStroke();
    fill(243,220,185);
    rect(pos.x - 5, pos.y, 10, size);
+   fill(75, 106, 42, 50);
+   ellipse(pos.x, pos.y+20, size * 2, size *1.3);
    
    if(size >= 26)
    {
