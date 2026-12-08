@@ -1,6 +1,6 @@
 //This is the start of the game
 
-//harvest 15 mushrooms to win
+//harvest 15 mushrooms to advance
 //hungry fairies try to eat them so swat them away
 //letting 3 mushrooms get eaten or explode is game over
 
@@ -222,6 +222,7 @@ void endGame()
     h1.rect(0,390,400,10);
     h1.rect(0,0,10,400);
   }
+  //reduntant code for if the game needed a wincon
   else
   {
     fill(0,0,0,85);
@@ -268,6 +269,8 @@ void mousePressed()
       if(dist(mouseX, mouseY, f.pos.x, f.pos.y) < 18)
       {
         fairies.set(i, spawnFairy());
+        //return just in the fairy section so a play can't swat a fairy and collect a mushroom at the same time
+        return;
       }
     }
     
